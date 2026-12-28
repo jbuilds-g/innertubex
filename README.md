@@ -1,7 +1,7 @@
 # InnerTubeX
 
-[![CI](https://github.com/MetrolistGroup/innertubex/actions/workflows/ci.yml/badge.svg)](https://github.com/MetrolistGroup/innertubex/actions/workflows/ci.yml)
-[![JitPack](https://jitpack.io/v/MetrolistGroup/innertubex.svg)](https://jitpack.io/#MetrolistGroup/innertubex)
+[![CI](https://github.com/jbuilds-g/innertubex/actions/workflows/ci.yml/badge.svg)](https://github.com/jbuilds-g/innertubex/actions/workflows/ci.yml)
+[![JitPack](https://jitpack.io/v/jbuilds-g/innertubex.svg)](https://jitpack.io/#jbuilds-g/innertubex)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
 InnerTubeX is an extended Android, JVM, and iOS Kotlin Multiplatform client for
@@ -56,14 +56,14 @@ InnerTubeX powers YouTube API access and stream extraction in a growing number o
 repositories {
     maven("https://jitpack.io") {
         content {
-            includeGroup("com.github.MetrolistGroup.innertubex")
+            includeGroup("com.github.jbuilds-g.innertubex")
             includeGroup("com.github.MetrolistGroup.quackjs")
         }
     }
 }
 
 dependencies {
-    implementation("com.github.MetrolistGroup.innertubex:innertubex:v0.14.0")
+    implementation("com.github.jbuilds-g.innertubex:innertubex:v0.14.0")
 }
 ```
 
