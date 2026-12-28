@@ -135,7 +135,7 @@ mavenPublishing {
             "Extended Android and JVM Kotlin Multiplatform client for YouTube's InnerTube APIs, SABR audio/video, and player cipher deobfuscation.",
         )
         inceptionYear.set("2026")
-        url.set("https://github.com/MetrolistGroup/innertubex")
+        url.set("https://github.com/jbuilds-g/innertubex")
 
         licenses {
             license {
@@ -155,13 +155,13 @@ mavenPublishing {
 
         scm {
             url.set("https://github.com/MetrolistGroup/innertubex")
-            connection.set("scm:git:git://github.com/MetrolistGroup/innertubex.git")
-            developerConnection.set("scm:git:ssh://git@github.com/MetrolistGroup/innertubex.git")
+            connection.set("scm:git:git://github.com/jbuilds-g/innertubex.git")
+            developerConnection.set("scm:git:ssh://git@github.com/jbuilds-g/innertubex.git")
         }
 
         issueManagement {
             system.set("GitHub")
-            url.set("https://github.com/MetrolistGroup/innertubex/issues")
+            url.set("https://github.com/jbuilds-g/innertubex/issues")
         }
     }
 }
