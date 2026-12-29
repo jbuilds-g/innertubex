@@ -63,6 +63,37 @@ class PlayerClientDirectorTest {
     }
 
     @Test
+    fun sabrOnlyClientSkippedBeforeRequestWhenSabrDisabled() =
+        runBlocking {
+            var playerCalls = 0
+            val client =
+                client {
+                    playerCalls++
+                    TOKEN_PLAYER_RESPONSE
+                }
+            val tube = InnerTube(client, retryDelay = {}).also { it.visitorData = "visitor" }
+            try {
+                val director =
+                    PlayerClientDirector(
+                        tube,
+                        fixed(checkNotNull(PlaybackClientCatalog.findManifest("WEB_REMIX_SABR"))),
+                        UnavailableTokenProvider,
+                    )
+                val batch =
+                    director.fetchPlayerResponses(
+                        "video",
+                        PlayerConfig("player.js", null, null, null),
+                        ContentHints(isLive = false).withStreamCapabilities(allowSabr = false),
+                    )
+                assertTrue(batch.playableResponses.isEmpty())
+                assertEquals(0, playerCalls)
+                assertTrue(batch.attempts.any { it.outcome == "selection:sabr-disabled" })
+            } finally {
+                client.close()
+            }
+        }
+
+    @Test
     fun automaticRemixSabrTriesTokenizedThenUntokenizedProfiles() =
         runBlocking {
             for (tokenAvailable in listOf(true, false)) {

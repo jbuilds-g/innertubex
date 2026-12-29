@@ -15,6 +15,7 @@ import com.metrolist.innertubex.extraction.strategy.ContentAwareFallbackStrategy
 import com.metrolist.innertubex.extraction.strategy.InMemoryClientHealthMonitor
 import com.metrolist.innertubex.extraction.strategy.JavaScriptRequirement
 import com.metrolist.innertubex.extraction.strategy.PlaybackClientCatalog
+import com.metrolist.innertubex.extraction.strategy.PlaybackTransport
 import com.metrolist.innertubex.extraction.strategy.PlaybackTransportPreference
 import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
 import com.metrolist.innertubex.extraction.strategy.PoTokenRequirement
@@ -272,6 +273,19 @@ internal class PlayerClientDirector(
                 continue
             }
             val request = selectedClient.manifest?.request
+            if (!hints.allowSabr &&
+                client.useSabr &&
+                !selectedClient.hasNonSabrPlaybackPath(hints, routingHints)
+            ) {
+                attempts +=
+                    StreamAttemptDiagnostic(
+                        clientName = client.clientName,
+                        profileId = selectedClient.profileId(false),
+                        userAgent = client.userAgent,
+                        outcome = "selection:sabr-disabled",
+                    )
+                continue
+            }
             if (request?.let {
                     it.signatureCipher != JavaScriptRequirement.NEVER || it.nTransform != JavaScriptRequirement.NEVER
                 } ?: client.useSignatureTimestamp
@@ -1559,6 +1573,34 @@ internal class PlayerClientDirector(
 
     /** Sends neither an account nor a PO token, so nothing ties its requests to the session's visitor. */
     private fun SelectedClient.worksWithAnyVisitor(): Boolean = manifest?.isAnonymousAndTokenless() == true
+
+    private fun SelectedClient.hasNonSabrPlaybackPath(
+        originalHints: ContentHints,
+        routingHints: ContentHints,
+    ): Boolean {
+        val manifest = manifest ?: return false
+        // A SABR-use response can still carry a live-only HLS playlist; keep the request when that fallback is possible.
+        if (originalHints.allowHls && originalHints.isLive != false) return true
+        return manifest.transports.any { transport ->
+            when (transport) {
+                PlaybackTransport.SABR -> {
+                    false
+                }
+
+                PlaybackTransport.HLS -> {
+                    originalHints.allowHls
+                }
+
+                PlaybackTransport.DIRECT, PlaybackTransport.DASH -> {
+                    originalHints.allowBoundedRange || !requiresBoundedMediaRange(client.clientName)
+                }
+
+                PlaybackTransport.PROGRESSIVE -> {
+                    originalHints.allowProgressive && !originalHints.wantVideo
+                }
+            }
+        } && manifest.content.supportFor(routingHints) != com.metrolist.innertubex.extraction.strategy.CapabilitySupport.UNSUPPORTED
+    }
 
     private fun SelectedClient.canUsePoTokens(): Boolean = tokenPlan().canMint
 
