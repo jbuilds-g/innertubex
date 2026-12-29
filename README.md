@@ -34,7 +34,6 @@ The current fork-specific changes are deliberately limited:
 - **Playback behavior:** when SABR is explicitly disabled by the host, the playback client director skips SABR-only client candidates before making player requests. This avoids selecting a transport the host has explicitly disallowed.
 - **Publishing coordinates:** Maven/JitPack publication metadata uses the `com.github.jbuilds-g.innertubex` group so VIVIN can depend on this fork independently of the upstream artifact.
 - **CI maintenance:** the fork runs checks on its `development` branch, supports manual workflow dispatch, and omits the unused iOS build job from its CI workflow.
-- **Repository tooling:** it includes a PowerShell script for creating a source archive of the codebase.
 
 These differences are tracked against upstream rather than being treated as a separate API line. **The Kotlin package namespace remains `com.metrolist.innertubex`, and the public library API and API dumps have not been forked or renamed.** The package name is intentionally preserved so VIVIN does not need fork-specific imports and future upstream changes can be synced with fewer conflicts. Avoid changing package names, public signatures, or API dumps solely to identify this fork; use repository coordinates and documentation for that distinction.
 
