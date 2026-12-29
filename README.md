@@ -14,6 +14,33 @@ playlist, and player operations while adding:
 - SABR/UMP audio and video streaming with seekable segmented sources.
 - SABR video representation selection for host video playback.
 - Kotlin-only player cipher deobfuscation through hosted [QuackJS](https://github.com/MetrolistGroup/quackjs).
+
+## VIVIN-maintained fork
+
+This repository is **VIVIN's maintained fork of [MetrolistGroup/InnerTubeX](https://github.com/MetrolistGroup/innertubex)**. It is based on the upstream project and retains its original authorship, project identity, package namespace, and public API.
+
+The fork exists to give [VIVIN](https://github.com/jbuilds-g/vivi-next) a directly maintained InnerTubeX dependency for YouTube and YouTube Music API access, metadata/page retrieval, and playback stream extraction. VIVIN consumes this fork through JitPack:
+
+```kotlin
+implementation("com.github.jbuilds-g.innertubex:innertubex:v0.14.0")
+```
+
+The fork lets VIVIN-specific integration fixes and maintenance be tested and published independently, without requiring those changes to be accepted upstream first. It is not intended to become an unrelated rewrite or an incompatible replacement for upstream.
+
+### Differences from upstream
+
+The current fork-specific changes are deliberately limited:
+
+- **Playback behavior:** when SABR is explicitly disabled by the host, the playback client director skips SABR-only client candidates before making player requests. This avoids selecting a transport the host has explicitly disallowed.
+- **Publishing coordinates:** Maven/JitPack publication metadata uses the `com.github.jbuilds-g.innertubex` group so VIVIN can depend on this fork independently of the upstream artifact.
+- **CI maintenance:** the fork runs checks on its `development` branch, supports manual workflow dispatch, and omits the unused iOS build job from its CI workflow.
+- **Repository tooling:** it includes a PowerShell script for creating a source archive of the codebase.
+
+These differences are tracked against upstream rather than being treated as a separate API line. **The Kotlin package namespace remains `com.metrolist.innertubex`, and the public library API and API dumps have not been forked or renamed.** The package name is intentionally preserved so VIVIN does not need fork-specific imports and future upstream changes can be synced with fewer conflicts. Avoid changing package names, public signatures, or API dumps solely to identify this fork; use repository coordinates and documentation for that distinction.
+
+### Upstream credit and license
+
+The underlying library originates from [MetrolistGroup/InnerTubeX](https://github.com/MetrolistGroup/innertubex). The upstream contributors retain credit for their work; this fork's changes do not replace or claim that authorship. The project remains licensed under the **GNU General Public License v3.0**, as provided in [LICENSE](LICENSE). The upstream project's license and attribution are retained.
 - Optional validated Faraday landmarks, hint-free discovery, and bounded compiled-player caches.
 - Isolated authenticated sessions with generation-safe cancellation.
 - Channel discovery, account switching support, and streaming music uploads.
