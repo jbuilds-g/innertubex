@@ -49,7 +49,7 @@ The underlying library originates from [MetrolistGroup/InnerTubeX](https://githu
 
 ## Used by
 
-InnerTubeX powers YouTube API access and stream extraction in a growing number of open-source music applications.
+The projects listed below use **the original upstream InnerTubeX project** ([MetrolistGroup/InnerTubeX](https://github.com/MetrolistGroup/innertubex)) for YouTube API access and stream extraction. This list describes adoption of the upstream project, not this VIVIN-maintained fork. VIVIN is the consumer of this fork.
 
 | Project | Stars | Downloads |
 | --- | --- | --- |
