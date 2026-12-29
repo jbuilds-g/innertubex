@@ -296,6 +296,12 @@ transport seeks, HLS/direct/SABR profiles, a quick `--seconds` smoke mode and
 sanitized local reports. Run `--help` for options. Live checks are never part
 of `allTests`.
 
+## Related VIVIN infrastructure
+
+[VIVIN](https://github.com/jbuilds-g/vivi-next), the consumer of this maintained fork, uses the separate [vivi-next-configs](https://github.com/jbuilds-g/vivi-next-configs) repository to host and deliver YouTube player configurations through development and production Cloudflare Workers.
+
+This configuration service belongs to the VIVIN host application. **InnerTubeX does not depend on the vivi-next-configs repository or its Workers**; the library exposes player-configuration interfaces so the host can provide its own configuration source.
+
 ## Development
 
 To test changes in the sibling `../quackjs` checkout without changing the hosted
